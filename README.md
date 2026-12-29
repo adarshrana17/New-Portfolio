@@ -1,12 +1,32 @@
-# Adarsh Rana — Frontend Developer Portfolio
+# Adarsh Rana — Full Stack Developer Portfolio
 
-A modern, production-grade personal portfolio website engineered with **React 19**, **Tailwind CSS v4**, and **Framer Motion**. Designed with a high-end dark SaaS product design aesthetic, tailored specifically for job applications and client opportunities.
+A modern, responsive personal portfolio built with **React 19**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, **GSAP**, and **EmailJS**. Showcases full-stack engineering work, Generative AI / RAG projects, professional experience, technical skills, education, and direct contact capabilities.
 
 ---
 
-## 🚀 Quick Start
+## Tech Stack
 
-From the `my-react-app` directory:
+- **Framework**: React 19 + Vite 8
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) with dark & light theme support
+- **Animations**: GSAP (interactive desktop project slide deck) & Framer Motion (navigation transitions)
+- **Icons & Typography**: Lucide React, *Plus Jakarta Sans*, and *JetBrains Mono*
+- **Contact Form**: EmailJS (`@emailjs/browser`)
+
+---
+
+## Features
+
+- **Responsive Navigation & Scroll Spy**: Collapsible desktop sidebar (`Sidebar.jsx`) and mobile drawer (`MobileNavigation.jsx`) with active section tracking in `MainLayout.jsx`.
+- **Dark / Light Theme Toggle**: Persisted via `localStorage` (`portfolio-theme`) with system color-scheme fallback.
+- **Home & About Sections**: Animated stat counters (`HomeSection.jsx`), resume download/preview (`/resume.pdf`), and engineering focus areas (`AboutSection.jsx`).
+- **Work Experience Timeline**: Structured career timeline (`ExperienceSection.jsx`, `ExperienceCard.jsx`).
+- **Interactive Project Showcase**: GSAP-powered project slide deck on desktop (`>= 1024px`) with wheel/button/swipe navigation (`ProjectsSection.jsx`).
+- **Categorized Skills Matrix**: Organized across *Frontend Architecture*, *Backend & APIs*, *Generative AI & RAG*, *Databases & Storage*, *Tools & Workflows*, and *Currently Learning & Exploring* (`SkillsSection.jsx`, `SkillCard.jsx`).
+- **Education & Contact**: Academic background (`EducationSection.jsx`) and an EmailJS-backed contact form with one-click email copy (`ContactSection.jsx`).
+
+---
+
+## Quick Start
 
 ```bash
 # Install dependencies
@@ -17,80 +37,84 @@ npm run dev
 
 # Build production bundle
 npm run build
+
+# Preview production build
+npm run preview
+
+# Run ESLint
+npm run lint
 ```
 
-The dev server will run locally at `http://localhost:5173/` (or `http://localhost:5174/`).
-
 ---
 
-## 🎨 Design System & Aesthetics
+## Environment Variables (Contact Form)
 
-- **Primary Theme**: Deep charcoal/near-black canvas (`#08090d`, `#0e121b`)
-- **Accent Palette**: Electric indigo/violet (`#6366F1`, `#818CF8`) with cyan highlights
-- **Typography**: Google Fonts — *Plus Jakarta Sans* (headlines & body) and *JetBrains Mono* (code, tags, specs)
-- **Visual Polish**: Subtle dot/grid matrix overlays, glassmorphic panels (`backdrop-blur-xl`), glowing borders, micro-interactions
-- **Interactivity**: Smooth spring physics cursor trailer, active section navigation spy, interactive category filters, and animated modals
+The contact form in `src/components/ContactSection.jsx` uses EmailJS. Create a `.env` file in the project root with:
 
----
-
-## 📸 Adding Your Photos & Screenshots
-
-All images use the **`<ImagePlaceholder />`** component. If an image file hasn't been placed in the folder yet, the website displays an engineered, high-tech preview container showing the exact filename, target aspect ratio, and recommended dimensions.
-
-To add your own real photos, simply place your files into `public/images/`:
-
-| Asset File | Section / Purpose | Recommended Specs |
-|---|---|---|
-| `profile.jpg` | Hero Profile Photo | 600 × 600 px (1:1 square) |
-| `about-profile.jpg` | About Section Portrait | 600 × 750 px (4:5 portrait) |
-| `project-travelsync.jpg` | TravelSync Project Card | 1200 × 750 px (16:10) |
-| `project-youtube.jpg` | YouTube Clone Project Card | 1200 × 750 px (16:10) |
-| `project-shoppyglobe.jpg` | ShoppyGlobe Project Card | 1200 × 750 px (16:10) |
-| `project-oauth-search.jpg` | MERN OAuth Image Search Card | 1200 × 750 px (16:10) |
-| `travelsync-dashboard.jpg` | TravelSync Browser Showcase (Dashboard Tab) | 1400 × 850 px |
-| `travelsync-leads.jpg` | TravelSync Browser Showcase (Leads Tab) | 1400 × 850 px |
-| `travelsync-bookings.jpg` | TravelSync Browser Showcase (Bookings Tab) | 1400 × 850 px |
-| `travelsync-analytics.jpg` | TravelSync Browser Showcase (Analytics Tab) | 1400 × 850 px |
-
-Your resume PDF can be placed at `public/resume.pdf`.
-
----
-
-## 🛠️ Project Structure
-
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
-my-react-app/
+
+---
+
+## Assets & Media
+
+Static assets are served from `public/`:
+
+- `public/resume.pdf` — Resume PDF linked in the sidebar, mobile drawer, and hero section.
+- `public/images/` — Profile and logo images (`Profile4.png`, `logo.png`, etc.) referenced in `src/data/portfolioData.js` and `index.html`.
+- `public/og-banner.png` & `public/favicon.svg` — Open Graph banner and icon metadata.
+
+---
+
+## Project Structure
+
+```text
+New-Portfolio/
 ├── public/
-│   ├── images/              # Drop your images & screenshots here
-│   │   └── README.md
-│   └── resume.pdf           # Drop your resume PDF here
+│   ├── images/                     # Profile photos and brand logos
+│   ├── favicon.svg
+│   ├── icons.svg
+│   ├── og-banner.png
+│   └── resume.pdf
 ├── src/
+│   ├── assets/                     # Bundled static assets
 │   ├── components/
-│   │   ├── Navbar.jsx          # Sticky glassmorphic navbar with active section indicator
-│   │   ├── Hero.jsx            # Headline, introduction, CTAs, floating UI badges
-│   │   ├── About.jsx           # Concise bio, 4 engineering pillars, portrait frame
-│   │   ├── Skills.jsx          # Interactive category tabs & modern tech cards
-│   │   ├── Experience.jsx      # Animated timeline for TCY Pvt. Ltd. & TravelSync
-│   │   ├── ProjectShowcase.jsx # Flagship browser mockup with multi-tab preview
-│   │   ├── Projects.jsx        # Grid of 4 featured projects with quick actions
-│   │   ├── ProjectModal.jsx    # Fullscreen deep-dive modal for project architecture
-│   │   ├── Contact.jsx         # Message form, one-click email copy & social links
-│   │   ├── Footer.jsx          # Semantic footer with back-to-top button
-│   │   ├── ImagePlaceholder.jsx# Smart placeholder with fallback styling
-│   │   ├── CustomCursor.jsx    # Ambient glow follower (desktop only)
-│   │   └── SocialIcons.jsx     # High-fidelity SVG icons for GitHub & LinkedIn
+│   │   ├── ARLogo.jsx              # Brand monogram/logo component
+│   │   ├── AboutSection.jsx        # Bio, engineering highlights, and profile image
+│   │   ├── CertificationsSection.jsx
+│   │   ├── ContactSection.jsx      # EmailJS form, copy-to-clipboard, and social links
+│   │   ├── EducationSection.jsx    # MCA & BCA academic timeline
+│   │   ├── ExperienceCard.jsx      # Individual experience timeline item
+│   │   ├── ExperienceSection.jsx   # Work experience section
+│   │   ├── Footer.jsx              # Footer section
+│   │   ├── HomeSection.jsx         # Hero section with animated counters & CTAs
+│   │   ├── Icons.jsx               # Custom SVG social icons
+│   │   ├── MainLayout.jsx          # Scroll spy, theme state, and back-to-top button
+│   │   ├── MobileNavigation.jsx    # Mobile top bar and navigation drawer
+│   │   ├── ProjectCard.jsx         # Project card presentation
+│   │   ├── ProjectsSection.jsx     # Interactive GSAP project showcase
+│   │   ├── SectionHeading.jsx      # Shared section header component
+│   │   ├── Sidebar.jsx             # Collapsible desktop navigation sidebar
+│   │   ├── SkillCard.jsx           # Skill badge with icon and proficiency tag
+│   │   ├── SkillsSection.jsx       # Categorized skills matrix
+│   │   └── SocialLinks.jsx         # Social profile link buttons
 │   ├── data/
-│   │   └── portfolioData.js    # Single centralized file for all personal & project data
-│   ├── index.css               # Design system tokens, grid patterns, custom scrollbars
-│   ├── App.jsx                 # App layout & modal state management
-│   └── main.jsx
-├── index.html                  # SEO tags, Open Graph meta, Google Fonts
-├── vite.config.js              # Vite config with React & Tailwind CSS plugins
-└── package.json
+│   │   └── portfolioData.js        # Centralized personal, experience, project, skills & education data
+│   ├── App.css
+│   ├── App.jsx                     # Root composition of all portfolio sections
+│   ├── index.css                   # Tailwind CSS v4 import, patterns, and theme styles
+│   └── main.jsx                    # React entry point
+├── eslint.config.js
+├── index.html                      # Meta tags, Open Graph config, and Google Fonts
+├── package.json
+└── vite.config.js                  # Vite configuration with React & Tailwind CSS plugins
 ```
 
 ---
 
-## ✏️ Customizing Content & Links
+## Customizing Content
 
-All portfolio content is decoupled from UI code and centralized in [`src/data/portfolioData.js`](src/data/portfolioData.js). To update your GitHub URL, LinkedIn URL, email, project descriptions, or add new skills, simply update that file!
+All portfolio content—including `personalInfo`, `experienceData`, `projectsData`, `skillsData`, `educationData`, and `navItems`—is centralized in [`src/data/portfolioData.js`](src/data/portfolioData.js).
