@@ -1,41 +1,61 @@
+
 export const personalInfo = {
   name: "Adarsh Rana",
   firstName: "Adarsh",
   lastName: "Rana",
   initials: "AR",
-  role: "Full Stack Engineer",
-  subRole: "Full Stack Engineer | • React • Node.js",
-  tagline: "I build responsive web applications, enterprise CRM platforms, and full-stack solutions using React, Node.js, Express, and Tailwind CSS. Specializing in component-driven UI architecture, REST API integrations, and robust user workflows.",
+
+  role: "Full Stack Developer",
+  subRole: "Full Stack Developer | React • Node.js • Generative AI",
+
+  tagline:
+    "I build responsive web applications, scalable backend services, and AI-powered solutions using React, TypeScript, Node.js, Express, and Generative AI. Experienced in REST API development, database integration, and building intelligent applications with Gemini, RAG, and vector search.",
+
   greeting: "Hi, I'm",
-  shortIntro: "Full Stack Engineer focused on building responsive web applications and backend services using React, Node.js, Express.js, MongoDB, and SQL, with an emphasis on clean architecture, reliable APIs, and maintainable code.",
+
+  shortIntro:
+    "Full Stack Developer focused on building modern web applications and AI-powered solutions using React, TypeScript, Node.js, Express.js, and MongoDB. Exploring Generative AI, LLM integration, embeddings, and Retrieval-Augmented Generation (RAG) to develop intelligent and practical applications.",
+
   stats: [
     { label: "Years Experience", numericValue: 1, suffix: "+", value: "1+" },
     { label: "Projects Completed", numericValue: 7, suffix: "+", value: "7+" },
     { label: "Technologies & Tools", numericValue: 15, suffix: "+", value: "15+" }
   ],
-  aboutHeading: "Engineering robust, data-driven platforms from UI components to backend APIs.",
+
+  aboutHeading:
+    "Building modern web applications and intelligent AI-powered solutions.",
+
   aboutDescription: [
-    "On the frontend, I engineer modular user interfaces and data-heavy admin dashboards using React, JavaScript, and Tailwind CSS. My focus centers on architecting complex data grids, faceted filtering systems, dynamic form workflows, and role-based access controls for enterprise platforms.",
-    "On the backend, I design resilient REST APIs and application services using Node.js and Express.js, backed by MongoDB and SQL databases. I implement end-to-end CRUD pipelines, structured data validation, authentication, and state management that ensure platform reliability and speed."
+    "On the frontend, I build modular, responsive user interfaces and data-driven dashboards using React, TypeScript, JavaScript, and Tailwind CSS. My focus includes reusable components, complex workflows, API integration, and maintainable application architecture.",
+
+    "On the backend, I develop REST APIs and application services using Node.js and Express.js, backed by MongoDB and SQL databases. I work with authentication, authorization, data validation, and secure backend architecture.",
+
+    "Alongside full-stack development, I have practical experience building Generative AI applications using the Gemini API. I've explored LLM integration, prompt engineering, text embeddings, semantic search, ChromaDB, and Retrieval-Augmented Generation (RAG) to build document-based AI assistants."
   ],
+
   highlights: [
     {
-      title: "Admin Dashboards & Portals",
-      desc: "Building role-based operational consoles with live data tables, filtering pipelines, and multi-step workflow modals."
+      title: "Full Stack Development",
+      desc: "Building responsive React applications, reusable components, interactive dashboards, and scalable application workflows."
     },
     {
-      title: "REST APIs & Backend Logic",
-      desc: "Developing secure RESTful endpoints in Node.js and Express with structured CRUD operations, error handling, and business rules."
+      title: "REST APIs & Backend Development",
+      desc: "Developing Node.js and Express APIs with CRUD operations, authentication, authorization, validation, and error handling."
     },
     {
       title: "Database Modeling & Persistence",
-      desc: "Designing schemas and managing relational and document databases in MongoDB and SQL for fast, reliable data retrieval."
+      desc: "Designing schemas and managing MongoDB and SQL databases for structured data storage and reliable retrieval."
     },
     {
-      title: "Component Systems & UI Polish",
-      desc: "Creating reusable React component hierarchies, responsive layouts with Tailwind CSS, and resilient application state."
+      title: "Generative AI & RAG",
+      desc: "Building AI-powered applications using Gemini API, prompt engineering, embeddings, ChromaDB, semantic search, and RAG pipelines."
+    },
+    {
+      title: "Component Systems & UI Development",
+      desc: "Creating reusable React component architectures and responsive interfaces with Tailwind CSS and modern frontend tools."
     }
   ],
+
   links: {
     github: "https://github.com/adarshrana17",
     linkedin: "https://www.linkedin.com/in/adarshrana17?utm_source=share_via&utm_content=profile&utm_medium=member_android",
@@ -45,20 +65,22 @@ export const personalInfo = {
     location: "New Delhi, India",
     resume: "/resume.pdf"
   },
+
   images: {
     heroProfile: "/images/Profile4.png",
     aboutProfile: "/images/Profile4.png"
   }
 };
 
+
 export const experienceData = [
   {
     id: "the-code-yogi",
     company: "The Code Yogi",
     role: "Frontend Developer",
-    period: "Sep 2025 - Present",
-    status: "Current",
-    isCurrent: true,
+    period: "Sep 2025 - Nov 2026",
+    status: "Completed",
+    isCurrent: false,
     location: "Remote / Hybrid",
     technologies: [
       "React",
@@ -105,6 +127,40 @@ export const experienceData = [
 ];
 
 export const projectsData = [
+  {
+    id: "company-knowledge-assistant",
+    title: "Company Knowledge Assistant",
+    subtitle: "GenAI-Powered Company Knowledge Base",
+    category: "Generative AI & RAG",
+    featured: true,
+    role: "Full Stack Developer",
+    description: "A full-stack AI assistant that answers questions from company documents using Gemini-powered RAG, semantic search, and a managed knowledge base.",
+    contributions: [
+      "Built document ingestion with text extraction, chunking, embeddings, and ChromaDB vector search.",
+      "Implemented JWT authentication, admin-only document management, and MongoDB conversation history.",
+      "Developed a React dashboard to upload, list, replace, and delete knowledge-base documents."
+    ],
+    keyFeatures: [
+      "Context-aware answers with relevant document sources.",
+      "Admin document upload, replacement, and deletion.",
+      "Persistent chat history with role-based access control."
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "Gemini API",
+      "RAG",
+      "ChromaDB",
+      "MongoDB",
+      "JWT"
+    ],
+    links: {
+      live: null,
+      admin: null
+    }
+  },
   {
     id: "traviante-website",
     title: "Traviante Website",
@@ -335,7 +391,8 @@ export const skillsData = {
       { name: "Tailwind CSS", level: "Proficient", icon: "Flame", isCore: true },
       { name: "HTML5 & Semantic UI", level: "Proficient", icon: "Code2", isCore: true },
       { name: "CSS3 & Modern Layouts", level: "Proficient", icon: "Palette", isCore: true },
-      { name: "Redux Toolkit", level: "Working Knowledge", icon: "Layers" }
+      { name: "Redux Toolkit", level: "Working Knowledge", icon: "Layers" },
+      { name: "TypeScript", level: "Working Knowledge", icon: "FileCode" }
     ]
   },
   backend: {
@@ -345,7 +402,21 @@ export const skillsData = {
       { name: "Node.js", level: "Proficient", icon: "Server", isCore: true },
       { name: "Express.js", level: "Proficient", icon: "Cpu", isCore: true },
       { name: "RESTful APIs", level: "Proficient", icon: "Network", isCore: true },
-      { name: "CRUD Architecture", level: "Proficient", icon: "Boxes", isCore: true }
+      { name: "CRUD Architecture", level: "Proficient", icon: "Boxes", isCore: true },
+      { name: "JWT Authentication", level: "Working Knowledge", icon: "ShieldCheck" },
+      { name: "Role-Based Access Control", level: "Working Knowledge", icon: "LockKeyhole" }
+    ]
+  },
+  genai: {
+    title: "Generative AI & RAG",
+    category: "genai",
+    skills: [
+      { name: "Gemini API", level: "Working Knowledge", icon: "BrainCircuit" },
+      { name: "Retrieval-Augmented Generation (RAG)", level: "Working Knowledge", icon: "Database" },
+      { name: "Embeddings", level: "Working Knowledge", icon: "Workflow" },
+      { name: "ChromaDB", level: "Working Knowledge", icon: "Database" },
+      { name: "Vector Search", level: "Working Knowledge", icon: "Search" },
+      { name: "Prompt Engineering", level: "Working Knowledge", icon: "MessageSquare" }
     ]
   },
   database: {
@@ -372,7 +443,6 @@ export const skillsData = {
     category: "learning",
     skills: [
       { name: "Next.js (App Router)", level: "Learning", icon: "Globe" },
-      { name: "TypeScript", level: "Learning", icon: "FileCode" },
       { name: "System Design Concepts", level: "Learning", icon: "Workflow" },
       { name: "React Native", level: "Learning", icon: "Phone" }
     ]
